@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>JobTrack</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px 12px; }
+        input, select { margin: 4px; padding: 6px; }
+    </style>
+</head>
+<body>
+<h1>JobTrack</h1>
+
+<h2>Add application</h2>
+<form th:action="@{/applications}" th:object="${application}" method="post">
+    <input type="text" th:field="*{company}" placeholder="Company" required>
+    <input type="text" th:field="*{role}" placeholder="Role" required>
+    <select th:field="*{status}">
+        <option value="WISHLIST">Wishlist</option>
+        <option value="APPLIED">Applied</option>
+        <option value="INTERVIEW">Interview</option>
+        <option value="OFFER">Offer</option>
+        <option value="REJECTED">Rejected</option>
+    </select>
+    <input type="date" th:field="*{appliedDate}">
+    <input type="text" th:field="*{link}" placeholder="Job link">
+    <button type="submit">Add</button>
+</form>
+
+<h2>Your applications</h2>
+<table>
+    <tr>
+        <th>Company</th><th>Role</th><th>Status</th><th>Applied</th><th>Actions</th>
+    </tr>
+    <tr th:each="app : ${applications}">
+        <td th:text="${app.company}"></td>
+        <td th:text="${app.role}"></td>
+        <td th:text="${app.status}"></td>
+        <td th:text="${app.appliedDate}"></td>
+        <td>
+            <a th:href="@{/applications/{id}/edit(id=${app.id})}">Edit</a>
+            <form th:action="@{/applications/{id}/delete(id=${app.id})}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

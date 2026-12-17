@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit application</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        label { display: block; margin-top: 10px; }
+        input, select, textarea { padding: 6px; width: 300px; }
+    </style>
+</head>
+<body>
+<h1>Edit application</h1>
+<form th:action="@{/applications/update}" th:object="${application}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <label>Company <input type="text" th:field="*{company}" required></label>
+    <label>Role <input type="text" th:field="*{role}" required></label>
+    <label>Status
+        <select th:field="*{status}">
+            <option value="WISHLIST">Wishlist</option>
+            <option value="APPLIED">Applied</option>
+            <option value="INTERVIEW">Interview</option>
+            <option value="OFFER">Offer</option>
+            <option value="REJECTED">Rejected</option>
+        </select>
+    </label>
+    <label>Applied date <input type="date" th:field="*{appliedDate}"></label>
+    <label>Link <input type="text" th:field="*{link}"></label>
+    <label>Notes <textarea th:field="*{notes}" rows="4"></textarea></label>
+    <br>
+    <button type="submit">Save</button>
+    <a th:href="@{/}">Cancel</a>
+</form>
+</body>
+</html>
