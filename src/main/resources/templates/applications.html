@@ -11,8 +11,8 @@
     </style>
 </head>
 <body>
-<h1>JobTrack</h1>
-
+<h1>JobTrack <small th:text="'(' + ${username} + ')'"></small></h1>
+<form th:action="@{/logout}" method="post"><button type="submit">Log out</button></form>
 <h2>Add application</h2>
 <form th:action="@{/applications}" th:object="${application}" method="post">
     <input type="text" th:field="*{company}" placeholder="Company" required>
