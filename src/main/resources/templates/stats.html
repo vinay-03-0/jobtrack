@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Stats - JobTrack</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .row { display: flex; align-items: center; margin: 8px 0; }
+        .label { width: 120px; }
+        .track { background: #eee; width: 300px; height: 20px; border-radius: 4px; }
+        .bar { background: #2b6cb0; height: 20px; border-radius: 4px; }
+        .count { margin-left: 10px; }
+    </style>
+</head>
+<body>
+<h1>JobTrack <small th:text="'(' + ${username} + ')'"></small></h1>
+<p><a th:href="@{/}">&larr; Back to applications</a></p>
+
+<h2>Your stats</h2>
+<p>Total applications: <strong th:text="${total}"></strong></p>
+
+<div class="row" th:each="entry : ${counts}">
+    <div class="label" th:text="${entry.key}"></div>
+    <div class="track">
+        <div class="bar" th:style="|width: ${total > 0 ? entry.value * 100 / total : 0}%|"></div>
+    </div>
+    <div class="count" th:text="${entry.value}"></div>
+</div>
+</body>
+</html>
