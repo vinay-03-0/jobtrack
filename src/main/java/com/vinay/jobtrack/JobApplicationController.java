@@ -1,7 +1,9 @@
 package com.vinay.jobtrack;
 
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -32,9 +34,18 @@ public class JobApplicationController {
     }
 
     @PostMapping("/applications")
-    public String add(@ModelAttribute JobApplication application, Principal principal) {
+    public String add(@Valid @ModelAttribute("application") JobApplication application,
+                      BindingResult result,
+                      Model model,
+                      Principal principal) {
+        User user = currentUser(principal);
+        if (result.hasErrors()) {
+            model.addAttribute("applications", repository.findByUser(user));
+            model.addAttribute("username", user.getUsername());
+            return "applications";
+        }
         application.setId(null);
-        application.setUser(currentUser(principal));
+        application.setUser(user);
         repository.save(application);
         return "redirect:/";
     }
@@ -49,7 +60,12 @@ public class JobApplicationController {
     }
 
     @PostMapping("/applications/update")
-    public String update(@ModelAttribute JobApplication form, Principal principal) {
+    public String update(@Valid @ModelAttribute("application") JobApplication form,
+                         BindingResult result,
+                         Principal principal) {
+        if (result.hasErrors()) {
+            return "edit";
+        }
         JobApplication existing = repository
                 .findByIdAndUser(form.getId(), currentUser(principal))
                 .orElseThrow();

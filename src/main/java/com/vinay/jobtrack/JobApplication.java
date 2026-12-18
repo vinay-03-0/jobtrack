@@ -1,6 +1,9 @@
 package com.vinay.jobtrack;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 @Entity
@@ -11,13 +14,26 @@ public class JobApplication {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Company is required")
+    @Size(max = 100, message = "Company must be at most 100 characters")
     private String company;
+
+    @NotBlank(message = "Role is required")
+    @Size(max = 100, message = "Role must be at most 100 characters")
     private String role;
-    private String status; // WISHLIST, APPLIED, INTERVIEW, OFFER, REJECTED
+
+    @NotBlank(message = "Status is required")
+    @Pattern(regexp = "WISHLIST|APPLIED|INTERVIEW|OFFER|REJECTED",
+            message = "Invalid status")
+    private String status;
+
+    @Size(max = 255, message = "Link must be at most 255 characters")
     private String link;
+
     private LocalDate appliedDate;
 
     @Column(length = 2000)
+    @Size(max = 2000, message = "Notes must be at most 2000 characters")
     private String notes;
 
     @ManyToOne

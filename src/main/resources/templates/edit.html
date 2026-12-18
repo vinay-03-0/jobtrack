@@ -7,14 +7,17 @@
         body { font-family: Arial, sans-serif; margin: 40px; }
         label { display: block; margin-top: 10px; }
         input, select, textarea { padding: 6px; width: 300px; }
+        .error { color: #b00020; font-size: 14px; }
     </style>
 </head>
 <body>
 <h1>Edit application</h1>
 <form th:action="@{/applications/update}" th:object="${application}" method="post">
     <input type="hidden" th:field="*{id}">
-    <label>Company <input type="text" th:field="*{company}" required></label>
-    <label>Role <input type="text" th:field="*{role}" required></label>
+    <label>Company <input type="text" th:field="*{company}"></label>
+    <div class="error" th:if="${#fields.hasErrors('company')}" th:errors="*{company}"></div>
+    <label>Role <input type="text" th:field="*{role}"></label>
+    <div class="error" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></div>
     <label>Status
         <select th:field="*{status}">
             <option value="WISHLIST">Wishlist</option>
@@ -26,7 +29,9 @@
     </label>
     <label>Applied date <input type="date" th:field="*{appliedDate}"></label>
     <label>Link <input type="text" th:field="*{link}"></label>
+    <div class="error" th:if="${#fields.hasErrors('link')}" th:errors="*{link}"></div>
     <label>Notes <textarea th:field="*{notes}" rows="4"></textarea></label>
+    <div class="error" th:if="${#fields.hasErrors('notes')}" th:errors="*{notes}"></div>
     <br>
     <button type="submit">Save</button>
     <a th:href="@{/}">Cancel</a>
