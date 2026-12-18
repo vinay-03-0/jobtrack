@@ -19,7 +19,7 @@ Note: this runs on free hosting, so the first load can take about a minute while
 Java 17, Spring Boot, Spring Security, Spring Data JPA, Thymeleaf, PostgreSQL, JUnit 5, Mockito, H2 (tests), Maven, Docker, GitHub Actions, Render
 
 ## Screenshots
-![Applications](screenshots/applications.png)
+![Applications](screenshots/application.png)
 ![Stats](screenshots/stats.png)
 
 ## How it works
